@@ -1,0 +1,195 @@
+.top-bar {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  font-size: 0.875rem;
+  padding: 0.5rem 0;
+  display: flex;
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-info, .quick-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.contact-info a, .quick-links a {
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.8;
+}
+
+.contact-info a:hover, .quick-links a:hover {
+  opacity: 1;
+  color: var(--secondary-color);
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-color);
+  transition: all var(--transition-normal);
+  padding: 1rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar.scrolled {
+  padding: 0.75rem 0;
+  background-color: var(--glass-bg);
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  text-decoration: none;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.logo-accent {
+  color: var(--secondary-color);
+}
+
+.desktop-menu ul {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.desktop-menu li {
+  position: relative;
+}
+
+.desktop-menu a {
+  color: var(--text-main);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+}
+
+.desktop-menu a:hover {
+  color: var(--secondary-color);
+}
+
+/* Dropdown styling */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  min-width: 220px;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  padding: 0.5rem 0 !important;
+  border: 1px solid var(--border-color);
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu a {
+  padding: 0.75rem 1.5rem !important;
+  display: block;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--bg-alt);
+  color: var(--primary-color);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-btn {
+  padding: 0.6rem 1.5rem;
+}
+
+.mobile-toggle {
+  display: none;
+  color: var(--primary-color);
+}
+
+.mobile-menu {
+  display: none;
+  background-color: white;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.mobile-menu ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 1rem var(--container-padding);
+  color: var(--text-main);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-menu a:hover {
+  color: var(--secondary-color);
+  background-color: var(--bg-alt);
+}
+
+@media (max-width: 992px) {
+  .desktop-menu {
+    display: none;
+  }
+  
+  .mobile-toggle {
+    display: block;
+  }
+  
+  .mobile-menu.open {
+    display: block;
+  }
+  
+  .top-bar {
+    display: none;
+  }
+}

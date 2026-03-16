@@ -1,17 +1,16 @@
 import React from "react";
+import nikhil from "./nikhil.jpeg";   // import local image
 
 function Gallery() {
 
 const images = [
-
 "https://www.united.ac.in/ucer/includes/img/ucer_campus_Who_We_Are.jpg",
 
 "https://static.careers360.mobi/media/presets/500X333/colleges/social-media/media-gallery/5237/2019/3/12/Laboratory%20Of%20United%20College%20of%20Engineering%20and%20Research%20Allahabad_Laboratory.JPG",
 
 "https://www.united.ac.in/ucer/includes/img/landscape/106.jpg",
 
-"https://tse4.mm.bing.net/th/id/OIP.Xw3rWmL_xgQGpcMkLfV67wHaE8?pid=Api&h=220&P=0"
-
+nikhil   // use imported image
 ];
 
 return (
