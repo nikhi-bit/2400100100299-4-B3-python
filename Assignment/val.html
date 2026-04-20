@@ -1,0 +1,171 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nikhil Calculator</title>
+
+<style>
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#ff7e5f,#feb47b);
+font-family:Arial;
+}
+
+.calculator{
+background:#1e1e2f;
+padding:20px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+width:260px;
+text-align:center;
+}
+
+/* Heading */
+h2{
+color:#ffffff;
+margin-bottom:15px;
+letter-spacing:2px;
+}
+
+#display{
+width:100%;
+height:55px;
+font-size:24px;
+margin-bottom:12px;
+text-align:right;
+padding:8px;
+border:none;
+border-radius:8px;
+background:#000;
+color:#00ff00;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+button{
+height:50px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.num{
+background:#4cafef;
+color:white;
+}
+
+.num:hover{
+background:#1e90ff;
+}
+
+.op{
+background:#ff9800;
+color:white;
+}
+
+.op:hover{
+background:#ff7300;
+}
+
+.equal{
+background:#4caf50;
+color:white;
+}
+
+.equal:hover{
+background:#2ecc71;
+}
+
+.clear{
+background:#e74c3c;
+color:white;
+}
+
+.clear:hover{
+background:#c0392b;
+}
+
+.zero{
+grid-column:span 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<h2>NIKHIL CALCULATOR</h2>
+
+<input type="text" id="display" disabled>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="clear" onclick="deleteLast()">DEL</button>
+<button class="op" onclick="appendValue('/')">/</button>
+<button class="op" onclick="appendValue('*')">*</button>
+
+<button class="num" onclick="appendValue('7')">7</button>
+<button class="num" onclick="appendValue('8')">8</button>
+<button class="num" onclick="appendValue('9')">9</button>
+<button class="op" onclick="appendValue('-')">-</button>
+
+<button class="num" onclick="appendValue('4')">4</button>
+<button class="num" onclick="appendValue('5')">5</button>
+<button class="num" onclick="appendValue('6')">6</button>
+<button class="op" onclick="appendValue('+')">+</button>
+
+<button class="num" onclick="appendValue('1')">1</button>
+<button class="num" onclick="appendValue('2')">2</button>
+<button class="num" onclick="appendValue('3')">3</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button class="num zero" onclick="appendValue('0')">0</button>
+<button class="num" onclick="appendValue('.')">.</button>
+
+</div>
+
+</div>
+
+<script>
+
+let display = document.getElementById("display");
+
+function appendValue(value){
+display.value += value;
+}
+
+function clearDisplay(){
+display.value = "";
+}
+
+function deleteLast(){
+display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+try{
+display.value = eval(display.value);
+}
+catch{
+display.value = "Error";
+}
+}
+
+</script>
+
+</body>
+</html>
+```
